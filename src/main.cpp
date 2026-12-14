@@ -63,10 +63,11 @@ class $modify(CustomEditorLayer, LevelEditorLayer) {
 
 class $modify(EditorToolsPopup, EditorCommandsPopup) {
     void onCommand(CCObject* sender) {
+        if (!sender) return;
         auto button = typeinfo_cast<CCNode*>(sender)->getChildByIndex(0);
         auto label = button->getChildByType<CCLabelBMFont>();
 
-        if (std::string(label->getString()) == "Select All High Detail") {
+        if (sender->getTag() == 20 && button->getParent()->getID() == "select-all-high-detail"_spr && std::string(label->getString()) == "Select All High Detail") {
             auto editor = LevelEditorLayer::get();
             static_cast<CustomEditorLayer*>(editor)->selectHD();            
         } else EditorCommandsPopup::onCommand(sender);
@@ -77,6 +78,9 @@ class $modify(EditorToolsPopup, EditorCommandsPopup) {
         if (!Mod::get()->getSettingValue<bool>("enabled")) return;
 
         addCommandButton("Select All High Detail", static_cast<EditorCommand>(20));
+        if (auto button = this->m_scrollContentLayer->m_content->getChildByIndex(0)->getChildByTag(20)) {
+            button->setID("select-all-high-detail"_spr);
+        }
         layoutCommandButtons();
     }
 };
